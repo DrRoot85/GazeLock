@@ -60,20 +60,7 @@ of the library. [ObsoleteLintCustomCheck]
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
 
-/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:3: Error: Permission exists without corresponding hardware <uses-feature android:name="android.hardware.camera" required="false"> tag [PermissionImpliesUnsupportedChromeOsHardware]
-    <uses-permission android:name="android.permission.CAMERA" />
-     ~~~~~~~~~~~~~~~
-
-   Explanation for issues of type "PermissionImpliesUnsupportedChromeOsHardware":
-   The <uses-permission> element should not require a permission that implies
-   an unsupported large screen hardware feature. Google Play assumes that
-   certain hardware related permissions indicate that the underlying hardware
-   features are required by default. To fix the issue, consider declaring the
-   corresponding <uses-feature> element with required="false" attribute.
-
-   https://developer.android.com/topic/arc/manifest.html#implied-features
-
-/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:6: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:7: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
         android:allowBackup="false"
                              ~~~~~
 
@@ -129,4 +116,4 @@ of the library. [ObsoleteLintCustomCheck]
    lint.unused-resources.exclude-tests =true.
    ,
 
-1 errors, 13 warnings
+0 errors, 13 warnings

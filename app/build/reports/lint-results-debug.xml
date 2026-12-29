@@ -78,24 +78,6 @@
     </issue>
 
     <issue
-        id="PermissionImpliesUnsupportedChromeOsHardware"
-        severity="Error"
-        message="Permission exists without corresponding hardware `&lt;uses-feature android:name=&quot;android.hardware.camera&quot; required=&quot;false&quot;>` tag"
-        category="Correctness:Chrome OS"
-        priority="3"
-        summary="Permission Implies Unsupported Chrome OS Hardware"
-        explanation="The `&lt;uses-permission>` element should not require a permission that implies an unsupported large screen hardware feature. Google Play assumes that certain hardware related permissions indicate that the underlying hardware features are required by default. To fix the issue, consider declaring the corresponding &lt;uses-feature> element with `required=&quot;false&quot;` attribute."
-        url="https://developer.android.com/topic/arc/manifest.html#implied-features"
-        urls="https://developer.android.com/topic/arc/manifest.html#implied-features"
-        errorLine1="    &lt;uses-permission android:name=&quot;android.permission.CAMERA&quot; />"
-        errorLine2="     ~~~~~~~~~~~~~~~">
-        <location
-            file="/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml"
-            line="3"
-            column="6"/>
-    </issue>
-
-    <issue
         id="DataExtractionRules"
         severity="Warning"
         message="The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
@@ -109,7 +91,7 @@
         errorLine2="                             ~~~~~">
         <location
             file="/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml"
-            line="6"
+            line="7"
             column="30"/>
     </issue>
 

@@ -6,6 +6,9 @@ import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.HapticFeedbackConstants
+import android.view.WindowManager
+import androidx.activity.compose.BackHandler
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,13 +16,12 @@ import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.google.mediapipe.framework.image.BitmapImageBuilder
 import com.google.mediapipe.tasks.core.BaseOptions
@@ -32,6 +34,91 @@ class MainActivity : ComponentActivity() {
     private val executor = Executors.newSingleThreadExecutor()
     private var landmarker: FaceLandmarker? = null
 
+    private var screen by mutableStateOf("Home")
+    private var selected by mutableStateOf(0)
+    private var haptics by mutableStateOf(true)
+    private var sensitivity by mutableStateOf(1)
+    private val levels = listOf("Low" to 0.55f, "Medium" to 0.4f, "High" to 0.28f)
+    private val prefs by lazy { getSharedPreferences("settings", MODE_PRIVATE) }
+
+    // Gesture state (main thread only)
+    private var held = ""
+    private var heldSince = 0L
+    private var fired = false
+
+    private fun items() = when (screen) {
+        "Home" -> listOf("Settings", "About")
+        "Settings" -> listOf(
+            "Sensitivity: ${levels[sensitivity].first}",
+            "Haptics: ${if (haptics) "On" else "Off"}",
+            "Back"
+        )
+        else -> listOf("Back")
+    }
+
+    private fun activate(index: Int) {
+        selected = index
+        val item = items()[index]
+        when {
+            item.startsWith("Sensitivity") -> sensitivity = (sensitivity + 1) % levels.size
+            item.startsWith("Haptics") -> haptics = !haptics
+            else -> {
+                screen = if (item == "Back") "Home" else item
+                selected = 0
+            }
+        }
+        prefs.edit().putInt("sensitivity", sensitivity).putBoolean("haptics", haptics).apply()
+    }
+
+    private fun buzz() {
+        if (haptics) window.decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+    }
+
+    private fun onGaze(gaze: String) {
+        status = gaze
+        val now = SystemClock.uptimeMillis()
+        if (gaze != held) {
+            held = gaze
+            heldSince = now
+            fired = false
+        }
+        if (fired) return
+        val time = now - heldSince
+        val step = when (gaze) {
+            "Looking Left" -> -1
+            "Looking Right" -> 1
+            else -> 0
+        }
+        if (step != 0 && time > 250) {
+            fired = true
+            selected = (selected + step).mod(items().size)
+            buzz()
+        } else if (gaze == "Eyes closed" && time > 700) {
+            fired = true
+            activate(selected)
+            buzz()
+        }
+    }
+
+    @Composable
+    private fun App() {
+        BackHandler(screen != "Home") { screen = "Home"; selected = 0 }
+        Column(
+            Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Text("GazeLock · $screen", style = MaterialTheme.typography.headlineMedium)
+            Text(status, style = MaterialTheme.typography.titleLarge)
+            if (screen == "About") Text("Open-source gaze control. Camera frames are processed on this device.")
+            items().forEachIndexed { i, label ->
+                val modifier = Modifier.fillMaxWidth().height(72.dp)
+                if (i == selected) Button({ activate(i) }, modifier) { Text(label) }
+                else OutlinedButton({ activate(i) }, modifier) { Text(label) }
+            }
+            Text("Look left or right to move. Close your eyes for about a second to select.")
+        }
+    }
+
     private val askCamera =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) startCamera() else status = "Camera permission denied"
@@ -39,13 +126,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        sensitivity = prefs.getInt("sensitivity", 1)
+        haptics = prefs.getBoolean("haptics", true)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
-            MaterialTheme {
-                Surface(Modifier.fillMaxSize()) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(status, style = MaterialTheme.typography.headlineLarge)
-                    }
-                }
+            MaterialTheme(if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+                Surface(Modifier.fillMaxSize()) { App() }
             }
         }
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
@@ -96,11 +182,11 @@ class MainActivity : ComponentActivity() {
             val best = directions.maxByOrNull { it.value }!!
             when {
                 avg("eyeBlinkLeft", "eyeBlinkRight") > 0.5f -> "Eyes closed"
-                best.value > 0.4f -> "Looking ${best.key}"
+                best.value > levels[sensitivity].second -> "Looking ${best.key}"
                 else -> "Looking at center"
             }
         }
-        runOnUiThread { status = text }
+        runOnUiThread { onGaze(text) }
     }
 
     override fun onDestroy() {

@@ -13,174 +13,180 @@
 11-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:3:22-62
 12
 13    <uses-feature
-13-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:4:5-91
-14        android:name="android.hardware.camera.front"
-14-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:4:19-63
+13-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:4:5-85
+14        android:name="android.hardware.camera"
+14-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:4:19-57
 15        android:required="false" />
-15-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:4:64-88
-16
-17    <permission
-17-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
-18        android:name="com.gazelock.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-18-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
-19        android:protectionLevel="signature" />
-19-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
-20
-21    <uses-permission android:name="com.gazelock.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
-21-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
-21-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
-22    <!-- <uses-sdk android:minSdkVersion="14"/> -->
-23    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-23-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:25:5-79
-23-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:25:22-76
-24    <uses-permission android:name="android.permission.INTERNET" />
-24-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:26:5-67
-24-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:26:22-64
-25
-26    <application
-26-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:5:5-16:19
-27        android:allowBackup="false"
-27-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:6:9-36
-28        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-28-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
-29        android:extractNativeLibs="false"
-30        android:icon="@android:drawable/sym_def_app_icon"
-30-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:7:9-58
-31        android:label="@string/app_name"
-31-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:8:9-41
-32        android:theme="@style/Theme.GazeLock" >
-32-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:9:9-46
-33        <activity
-33-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:10:9-15:20
-34            android:name="com.gazelock.MainActivity"
-34-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:10:19-47
-35            android:exported="true" >
-35-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:10:48-71
-36            <intent-filter>
-36-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:11:13-14:29
-37                <action android:name="android.intent.action.MAIN" />
-37-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:12:17-69
-37-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:12:25-66
-38
-39                <category android:name="android.intent.category.LAUNCHER" />
-39-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:13:17-77
-39-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:13:27-74
-40            </intent-filter>
-41        </activity>
-42        <!--
-43        Service for holding metadata. Cannot be instantiated.
-44        Metadata will be merged from other manifests.
-45        -->
-46        <service
-46-->[androidx.camera:camera-core:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/477d39454e2cdbeddaaaa4f54b6d317b/transformed/camera-core-1.3.4/AndroidManifest.xml:29:9-33:78
-47            android:name="androidx.camera.core.impl.MetadataHolderService"
-47-->[androidx.camera:camera-core:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/477d39454e2cdbeddaaaa4f54b6d317b/transformed/camera-core-1.3.4/AndroidManifest.xml:30:13-75
-48            android:enabled="false"
-48-->[androidx.camera:camera-core:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/477d39454e2cdbeddaaaa4f54b6d317b/transformed/camera-core-1.3.4/AndroidManifest.xml:31:13-36
-49            android:exported="false" >
-49-->[androidx.camera:camera-core:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/477d39454e2cdbeddaaaa4f54b6d317b/transformed/camera-core-1.3.4/AndroidManifest.xml:32:13-37
-50            <meta-data
-50-->[androidx.camera:camera-camera2:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/eea196cfa0216346b87572d428e44e56/transformed/camera-camera2-1.3.4/AndroidManifest.xml:30:13-32:89
-51                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
-51-->[androidx.camera:camera-camera2:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/eea196cfa0216346b87572d428e44e56/transformed/camera-camera2-1.3.4/AndroidManifest.xml:31:17-103
-52                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
-52-->[androidx.camera:camera-camera2:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/eea196cfa0216346b87572d428e44e56/transformed/camera-camera2-1.3.4/AndroidManifest.xml:32:17-86
-53        </service>
-54
-55        <provider
-55-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
-56            android:name="androidx.startup.InitializationProvider"
-56-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
-57            android:authorities="com.gazelock.androidx-startup"
-57-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
-58            android:exported="false" >
-58-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
-59            <meta-data
-59-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
-60                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-60-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
-61                android:value="androidx.startup" />
-61-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+15-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:4:58-82
+16    <uses-feature
+16-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:5:5-91
+17        android:name="android.hardware.camera.front"
+17-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:5:19-63
+18        android:required="false" />
+18-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:5:64-88
+19
+20    <permission
+20-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+21        android:name="com.gazelock.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+21-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+22        android:protectionLevel="signature" />
+22-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+23
+24    <uses-permission android:name="com.gazelock.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+24-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+24-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+25    <!-- <uses-sdk android:minSdkVersion="14"/> -->
+26    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+26-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:25:5-79
+26-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:25:22-76
+27    <uses-permission android:name="android.permission.INTERNET" />
+27-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:26:5-67
+27-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:26:22-64
+28
+29    <application
+29-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:6:5-17:19
+30        android:allowBackup="false"
+30-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:7:9-36
+31        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+31-->[androidx.core:core:1.12.0] /home/DrRoot/.gradle/caches/transforms-4/ea3df0294d03aef598c6eca03c452a36/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+32        android:extractNativeLibs="false"
+33        android:icon="@android:drawable/sym_def_app_icon"
+33-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:8:9-58
+34        android:label="@string/app_name"
+34-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:9:9-41
+35        android:theme="@style/Theme.GazeLock" >
+35-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:10:9-46
+36        <activity
+36-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:11:9-16:20
+37            android:name="com.gazelock.MainActivity"
+37-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:11:19-47
+38            android:exported="true" >
+38-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:11:48-71
+39            <intent-filter>
+39-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:12:13-15:29
+40                <action android:name="android.intent.action.MAIN" />
+40-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:13:17-69
+40-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:13:25-66
+41
+42                <category android:name="android.intent.category.LAUNCHER" />
+42-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:14:17-77
+42-->/home/DrRoot/Projects/gazelock/app/src/main/AndroidManifest.xml:14:27-74
+43            </intent-filter>
+44        </activity>
+45        <!--
+46        Service for holding metadata. Cannot be instantiated.
+47        Metadata will be merged from other manifests.
+48        -->
+49        <service
+49-->[androidx.camera:camera-core:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/477d39454e2cdbeddaaaa4f54b6d317b/transformed/camera-core-1.3.4/AndroidManifest.xml:29:9-33:78
+50            android:name="androidx.camera.core.impl.MetadataHolderService"
+50-->[androidx.camera:camera-core:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/477d39454e2cdbeddaaaa4f54b6d317b/transformed/camera-core-1.3.4/AndroidManifest.xml:30:13-75
+51            android:enabled="false"
+51-->[androidx.camera:camera-core:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/477d39454e2cdbeddaaaa4f54b6d317b/transformed/camera-core-1.3.4/AndroidManifest.xml:31:13-36
+52            android:exported="false" >
+52-->[androidx.camera:camera-core:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/477d39454e2cdbeddaaaa4f54b6d317b/transformed/camera-core-1.3.4/AndroidManifest.xml:32:13-37
+53            <meta-data
+53-->[androidx.camera:camera-camera2:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/eea196cfa0216346b87572d428e44e56/transformed/camera-camera2-1.3.4/AndroidManifest.xml:30:13-32:89
+54                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+54-->[androidx.camera:camera-camera2:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/eea196cfa0216346b87572d428e44e56/transformed/camera-camera2-1.3.4/AndroidManifest.xml:31:17-103
+55                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+55-->[androidx.camera:camera-camera2:1.3.4] /home/DrRoot/.gradle/caches/transforms-4/eea196cfa0216346b87572d428e44e56/transformed/camera-camera2-1.3.4/AndroidManifest.xml:32:17-86
+56        </service>
+57
+58        <provider
+58-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+59            android:name="androidx.startup.InitializationProvider"
+59-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+60            android:authorities="com.gazelock.androidx-startup"
+60-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+61            android:exported="false" >
+61-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
 62            <meta-data
-62-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/DrRoot/.gradle/caches/transforms-4/64e6522be018c8fd267df3cb9f146606/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
-63                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-63-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/DrRoot/.gradle/caches/transforms-4/64e6522be018c8fd267df3cb9f146606/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
+62-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+63                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+63-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
 64                android:value="androidx.startup" />
-64-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/DrRoot/.gradle/caches/transforms-4/64e6522be018c8fd267df3cb9f146606/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+64-->[androidx.emoji2:emoji2:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/25c6b2ef8f525a5f6fe4c457064eb362/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
 65            <meta-data
-65-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
-66                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-66-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+65-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/DrRoot/.gradle/caches/transforms-4/64e6522be018c8fd267df3cb9f146606/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:29:13-31:52
+66                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+66-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/DrRoot/.gradle/caches/transforms-4/64e6522be018c8fd267df3cb9f146606/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:30:17-78
 67                android:value="androidx.startup" />
-67-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
-68        </provider>
-69
-70        <service
-70-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:29:9-35:19
-71            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
-71-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:30:13-103
-72            android:exported="false" >
-72-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:31:13-37
-73            <meta-data
-73-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:32:13-34:39
-74                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
-74-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:33:17-94
-75                android:value="cct" />
-75-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:34:17-36
-76        </service>
-77        <service
-77-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:26:9-30:19
-78            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-78-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:27:13-117
-79            android:exported="false"
-79-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:28:13-37
-80            android:permission="android.permission.BIND_JOB_SERVICE" >
-80-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:29:13-69
-81        </service>
-82
-83        <receiver
-83-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:32:9-34:40
-84            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
-84-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:33:13-132
-85            android:exported="false" />
-85-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:34:13-37
+67-->[androidx.lifecycle:lifecycle-process:2.6.1] /home/DrRoot/.gradle/caches/transforms-4/64e6522be018c8fd267df3cb9f146606/transformed/lifecycle-process-2.6.1/AndroidManifest.xml:31:17-49
+68            <meta-data
+68-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+69                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+69-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+70                android:value="androidx.startup" />
+70-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+71        </provider>
+72
+73        <service
+73-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:29:9-35:19
+74            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+74-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:30:13-103
+75            android:exported="false" >
+75-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:31:13-37
+76            <meta-data
+76-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:32:13-34:39
+77                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+77-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:33:17-94
+78                android:value="cct" />
+78-->[com.google.android.datatransport:transport-backend-cct:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/bba0f479a64c079ff7aa2348e9ea3916/transformed/transport-backend-cct-3.1.0/AndroidManifest.xml:34:17-36
+79        </service>
+80        <service
+80-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:26:9-30:19
+81            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+81-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:27:13-117
+82            android:exported="false"
+82-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:28:13-37
+83            android:permission="android.permission.BIND_JOB_SERVICE" >
+83-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:29:13-69
+84        </service>
+85
 86        <receiver
-86-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
-87            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-87-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
-88            android:directBootAware="false"
-88-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
-89            android:enabled="true"
-89-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
-90            android:exported="true"
-90-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
-91            android:permission="android.permission.DUMP" >
-91-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
-92            <intent-filter>
-92-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
-93                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-93-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
-93-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
-94            </intent-filter>
+86-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:32:9-34:40
+87            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+87-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:33:13-132
+88            android:exported="false" />
+88-->[com.google.android.datatransport:transport-runtime:3.1.0] /home/DrRoot/.gradle/caches/transforms-4/a7375d840775a71f8bed442b2b43be7b/transformed/transport-runtime-3.1.0/AndroidManifest.xml:34:13-37
+89        <receiver
+89-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+90            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+90-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+91            android:directBootAware="false"
+91-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+92            android:enabled="true"
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+93            android:exported="true"
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+94            android:permission="android.permission.DUMP" >
+94-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
 95            <intent-filter>
-95-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
-96                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-96-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
-96-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+96                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
 97            </intent-filter>
 98            <intent-filter>
-98-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
-99                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-99-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
-99-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+99                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
 100            </intent-filter>
 101            <intent-filter>
-101-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
-102                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-102-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
-102-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+102                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
 103            </intent-filter>
-104        </receiver>
-105    </application>
-106
-107</manifest>
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+105                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/DrRoot/.gradle/caches/transforms-4/a968a7bb32619dc312d158c704c98dcb/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+106            </intent-filter>
+107        </receiver>
+108    </application>
+109
+110</manifest>
