@@ -3,163 +3,57 @@ package com.gazelock
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.Matrix
 import android.os.Bundle
 import android.os.SystemClock
-import android.view.WindowManager
-import android.widget.Toast
-import androidx.activity.compose.BackHandler
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.ImageProxy
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.viewModels
-import androidx.lifecycle.lifecycleScope
-import com.gazelock.GazeProcessor
-import com.gazelock.ui.ui.theme.GazelockTheme
-import com.gazelock.viewmodel.GazeViewModel
-import kotlinx.coroutines.launch
+import com.google.mediapipe.framework.image.BitmapImageBuilder
+import com.google.mediapipe.tasks.core.BaseOptions
+import com.google.mediapipe.tasks.vision.core.RunningMode
+import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarker
 import java.util.concurrent.Executors
 
-class MainActivity : AppCompatActivity() {
-
-    private var sensitivity: Int = 1
-    private var haptics: Boolean = true
-    private lateinit var prefs: SharedPreferencesWrapper
-    private lateinit var secret: SecretManager
-
-    // New Gaze Processor dependency
-    private var gazeProcessor: GazeProcessor? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        // 1. Initialize settings and state based on preferences
-        sensitivity = prefs.getInt("sensitivity", 1)
-        haptics = prefs.getBoolean("haptics", true)
-
-        // 2. Initialize and observe ViewModel
-        viewModel.init(this, sensitivity, haptics, secret)
-
-        // Set up the LiveData/StateFlow observer for UI updates
-        lifecycleScope.launch {
-            viewModel.gazeState.collect { state ->
-                // Update the local state based on ViewModel's current gaze state
-            }
-        }
-
-        // 3. Initialize and start the GazeProcessor
-        gazeProcessor = GazeProcessor(this, "face_landmarker.task") { state ->
-            // Update ViewModel when gaze state changes
-            viewModel.updateGazeState(state)
-        }
-        gazeProcessor?.initializeAndStart { success ->
-            if (!success) {
-                Toast.makeText(this, "Failed to start GazeProcessor.", Toast.LENGTH_SHORT).show()
-            }
-        }
-
-        // Legacy setup calls that were needed before refactoring:
-        locked = secret.isSet
-        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-
-        setContent {
-            GazelockTheme {
-                // Using the project's theme name (assuming GazelockTheme from the package)
-                // If the theme name is different, this must be adjusted.
-                androidx.compose.material3.Surface(Modifier.fillMaxSize()) { App() }
-            }
-        }
-    }
-
-    @Composable
-    private fun Entry() {
-        Column(
-            Modifier.fillMaxSize().padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Text(
-                if (locked) "GazeLock is locked" else "Set gaze lock",
-                style = MaterialTheme.typography.headlineMedium
-            )
-            Text(message)
-            // Never show the direction here: it would give the sequence away.
-            Text(
-                if (status == "No face") "No face" else "●".repeat(moves.size) + "○".repeat(length - moves.size),
-                style = MaterialTheme.typography.displaySmall
-            )
-            if (locked && secret.waitSeconds > 0) Text("Too many tries. Wait ${secret.waitSeconds} s")
-            Text("Look left, right, up or down, or hold a blink. Return to center between moves.")
-            if (locked) Button({ usePhoneLock() }, Modifier.fillMaxWidth()) { Text("Use phone lock") }
-            else OutlinedButton({ screen = "Settings"; selected = 0 }, Modifier.fillMaxWidth()) { Text("Cancel") }
-        }
-    }
-
-    override fun onStop() {
-        super.onStop()
-        if (secret.isSet) {
-            restart("")
-            locked = true
-        }
-    }
-
-    @Composable
-    private fun App() {
-        if (locked || screen == "Setup") {
-            Entry()
-            return
-        }
-        BackHandler(screen != "Home") { screen = "Home"; selected = 0 }
-        Column(
-            Modifier.fillMaxSize().padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Text("GazeLock · $screen", style = MaterialTheme.typography.headlineMedium)
-            Text(status, style = MaterialTheme.typography.titleLarge)
-            if (screen == "About") Text("Open-source gaze control. Camera frames are processed on this device.")
-            items().forEachIndexed { i, label ->
-                val modifier = Modifier.fillMaxWidth().height(72.dp)
-                if (i == selected) Button({ activate(i) }, modifier) { Text(label) }
-                else OutlinedButton({ activate(i) }, modifier) { Text(label) }
-            }
-            Text("Look left or right to move. Close your eyes for about a second to select.")
-        }
-    }
+class MainActivity : ComponentActivity() {
+    private var status by mutableStateOf("Starting…")
+    private val executor = Executors.newSingleThreadExecutor()
+    private var landmarker: FaceLandmarker? = null
 
     private val askCamera =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) startCamera() else status = "Camera permission denied"
         }
 
-    // This is the main lifecycle method, keeping the structure compatible
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        sensitivity = prefs.getInt("sensitivity", 1)
-        haptics = prefs.getBoolean("haptics", true)
-        locked = secret.isSet
-        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
-            GazelockTheme {
-                androidx.compose.material3.Surface(Modifier.fillMaxSize()) { App() }
+            MaterialTheme {
+                Surface(Modifier.fillMaxSize()) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Text(status, style = MaterialTheme.typography.headlineLarge)
+                    }
+                }
             }
         }
-
-        // Initialize the processor only after setting the content
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
             PackageManager.PERMISSION_GRANTED
-        ) {
-            startCamera()
-        } else {
-            askCamera.launch(Manifest.permission.CAMERA)
-        }
+        ) startCamera() else askCamera.launch(Manifest.permission.CAMERA)
     }
 
-    // Renamed startCamera to use the GazeProcessor
     private fun startCamera() {
-        // Old CameraX/FaceLandmarker setup is entirely replaced by GazeProcessor initialization
-        // The old implementation:
-        /*
         val options = FaceLandmarker.FaceLandmarkerOptions.builder()
             .setBaseOptions(BaseOptions.builder().setModelAssetPath("face_landmarker.task").build())
             .setRunningMode(RunningMode.VIDEO)
@@ -178,12 +72,40 @@ class MainActivity : AppCompatActivity() {
             provider.unbindAll()
             provider.bindToLifecycle(this, CameraSelector.DEFAULT_FRONT_CAMERA, analysis)
         }, ContextCompat.getMainExecutor(this))
-        */
-
-        // New logic is already in onCreate, this function is kept for structural compatibility
-        // but should ideally be removed/marked obsolete if the new setup is always triggered via onCreate.
     }
 
-    // Removed: private fun analyze(proxy: ImageProxy)
-    // The analysis logic is now encapsulated within GazeProcessor and the associated callback.
+    private fun analyze(proxy: ImageProxy) {
+        val rotation = Matrix().apply { postRotate(proxy.imageInfo.rotationDegrees.toFloat()) }
+        val raw = proxy.toBitmap()
+        proxy.close()
+        val upright = Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, rotation, true)
+        val result = landmarker?.detectForVideo(
+            BitmapImageBuilder(upright).build(), SystemClock.uptimeMillis()
+        ) ?: return
+
+        val shapes = result.faceBlendshapes().orElse(null)?.firstOrNull()
+        val text = if (shapes == null) "No face" else {
+            val s = shapes.associate { it.categoryName() to it.score() }
+            fun avg(a: String, b: String) = ((s[a] ?: 0f) + (s[b] ?: 0f)) / 2
+            val directions = mapOf(
+                "Left" to avg("eyeLookOutLeft", "eyeLookInRight"),
+                "Right" to avg("eyeLookInLeft", "eyeLookOutRight"),
+                "Up" to avg("eyeLookUpLeft", "eyeLookUpRight"),
+                "Down" to avg("eyeLookDownLeft", "eyeLookDownRight"),
+            )
+            val best = directions.maxByOrNull { it.value }!!
+            when {
+                avg("eyeBlinkLeft", "eyeBlinkRight") > 0.5f -> "Eyes closed"
+                best.value > 0.4f -> "Looking ${best.key}"
+                else -> "Looking at center"
+            }
+        }
+        runOnUiThread { status = text }
+    }
+
+    override fun onDestroy() {
+        executor.execute { landmarker?.close() }
+        executor.shutdown()
+        super.onDestroy()
+    }
 }
