@@ -1,5 +1,3 @@
-Settings.gradle
- · KTS
 pluginManagement {
     repositories {
         google()
