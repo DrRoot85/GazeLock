@@ -14,3 +14,6 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Gazelock"
 include(":app")
+include(":domain")
+include(":data")
+include(":ui")

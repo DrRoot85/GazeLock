@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.gazelock.app-mergeDebugResources-68:/values-watch-v21/values-watch-v21.xml",
+            "map": [
+                {
+                    "source": "/home/DrRoot/.gradle/caches/transforms-4/c79f4d199d7e44c05290f51bd7ac5052/transformed/appcompat-1.6.1/res/values-watch-v21/values-watch-v21.xml",
+                    "from": {
+                        "startLines": "2,6,10",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,271,499",
+                        "endLines": "5,9,13",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "266,494,724"
+                    }
+                }
+            ]
+        }
+    ]
+}
