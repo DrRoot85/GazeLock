@@ -131,7 +131,7 @@ gazelock/
 
 ### GitHub Setup
 
-1. Create a GitHub repository
+1. Create a GitHub repository (already done at https://github.com/DrRoot85/GazeLock)
 2. Push your code:
 
 ```bash
@@ -139,12 +139,21 @@ git init
 git add .
 git commit -m "Initial commit"
 git branch -M main
-git remote add origin https://github.com/yourusername/gazelock.git
+git remote add origin https://github.com/DrRoot85/GazeLock.git
 git push -u origin main
 ```
 
-3. Enable GitHub Pages (optional)
-4. Add to [Open Source Index](https://opensource.org)
+### Enable Open Source Features
+
+1. Enable GitHub Pages (optional):
+   - Go to Settings > Pages
+   - Select main branch or master branch
+   - Click Save
+
+2. Add to Open Source Index:
+   - Visit [Open Source Index](https://opensource.org)
+   - Submit GazeLock for inclusion
+   - Add to relevant open source directories
 
 ### Filing Issues
 

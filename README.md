@@ -82,11 +82,13 @@ gazelock/
 - **Smart Automation**: Automate repetitive tasks with voice commands
 - **Modern UI**: Beautiful, intuitive interface built with Jetpack Compose
 - **Privacy-First**: Your eye-tracking data is processed locally
-- **Open Source**: Built on open-source principles
+- **Open Source**: Built on open-source principles and available on [GitHub](https://github.com/DrRoot85/GazeLock)
 
 ## 🤝 Contributing
 
 We welcome contributions! Please read our [CONTRIBUTING.md](CONTRIBUTING.md) guidelines before submitting changes.
+
+All contributions are welcome, whether you're fixing bugs, adding features, or improving documentation.
 
 ## 📄 License
 
@@ -94,10 +96,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/gazelock/issues)
-- **Documentation**: [Wiki](https://github.com/yourusername/gazelock/wiki)
+- **Issues**: [GitHub Issues](https://github.com/DrRoot85/GazeLock/issues)
+- **Documentation**: [Wiki](https://github.com/DrRoot85/GazeLock/wiki)
 - **Email**: support@gazelock.app
 
 ---
 
-Made with ❤️ by the Gazelock Team
+Made with ❤️ by DrRoot85
