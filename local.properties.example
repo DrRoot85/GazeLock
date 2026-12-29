@@ -1,0 +1,19 @@
+# Device Information for Debug Build
+# Fill in your device details below
+
+# Device Serial Number (required for debug signing)
+# Get this from: Settings > About Phone > Status > Serial Number
+android.sdk.dir=/path/to/your/android/sdk
+
+# Debug APK signing (optional, leave as is for default)
+# debug.keystore=true
+# debug.keystore.password=
+# keystore.password=
+# keystore.file=../debug.keystore
+
+# Device Information
+# device.serial=YOUR_DEVICE_SERIAL_NUMBER
+# device.model=YOUR_DEVICE_MODEL
+
+# Target API Level
+target.api.33=true

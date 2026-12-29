@@ -1,0 +1,24 @@
+# Git attributes for GazeLock
+# Handles line ending conversions and other git-specific behaviors
+
+# Always use LF for text files, regardless of operating system
+* text=auto
+
+# Java/Kotlin files use Unix line endings
+*.kt text
+*.java text
+*.groovy text
+*.gradle text
+*.properties text
+
+# Android build files
+*.xml text
+
+# Markdown files
+*.md text
+
+# Ignore binary files
+*.apk
+*.aar
+*.aar_*.aar
+*.ap_*.aab
