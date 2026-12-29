@@ -1,3 +1,5 @@
+Settings.gradle
+ · KTS
 pluginManagement {
     repositories {
         google()
@@ -5,8 +7,6 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-// Configure Java for Java 21 compatibility
-javaToolchains.blocklistedJdk = setOf("21", "22")
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
@@ -15,4 +15,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Gazelock"
-include ":app"
+include(":app")
