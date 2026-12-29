@@ -3,186 +3,73 @@ package com.gazelock
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
-import android.graphics.Matrix
 import android.os.Bundle
 import android.os.SystemClock
-import android.view.HapticFeedbackConstants
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import android.os.Build
-import androidx.biometric.BiometricManager.Authenticators
-import androidx.biometric.BiometricPrompt
-import androidx.fragment.app.FragmentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.ImageAnalysis
-import androidx.camera.core.ImageProxy
-import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import com.google.mediapipe.framework.image.BitmapImageBuilder
-import com.google.mediapipe.tasks.core.BaseOptions
-import com.google.mediapipe.tasks.vision.core.RunningMode
-import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarker
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.lifecycleScope
+import com.gazelock.GazeProcessor
+import com.gazelock.ui.ui.theme.GazelockTheme
+import com.gazelock.viewmodel.GazeViewModel
+import kotlinx.coroutines.launch
 import java.util.concurrent.Executors
 
-class MainActivity : FragmentActivity() {
-    private val secret by lazy { GazeSecret(this) }
-    private var locked by mutableStateOf(false)
-    private var moves by mutableStateOf(listOf<String>())
-    private var first: List<String>? = null
-    private var message by mutableStateOf("")
-    private var armed = false
-    private val length = 6
-    private var status by mutableStateOf("Starting…")
-    private val executor = Executors.newSingleThreadExecutor()
-    private var landmarker: FaceLandmarker? = null
+class MainActivity : AppCompatActivity() {
 
-    private var screen by mutableStateOf("Home")
-    private var selected by mutableStateOf(0)
-    private var haptics by mutableStateOf(true)
-    private var sensitivity by mutableStateOf(1)
-    private val levels = listOf("Low" to 0.55f, "Medium" to 0.4f, "High" to 0.28f)
-    private val prefs by lazy { getSharedPreferences("settings", MODE_PRIVATE) }
+    private var sensitivity: Int = 1
+    private var haptics: Boolean = true
+    private lateinit var prefs: SharedPreferencesWrapper
+    private lateinit var secret: SecretManager
 
-    // Gesture state (main thread only)
-    private var held = ""
-    private var heldSince = 0L
-    private var fired = false
+    // New Gaze Processor dependency
+    private var gazeProcessor: GazeProcessor? = null
 
-    private fun items() = when (screen) {
-        "Home" -> listOf("Settings", "About")
-        "Settings" -> listOf(
-            "Sensitivity: ${levels[sensitivity].first}",
-            "Haptics: ${if (haptics) "On" else "Off"}",
-            if (secret.isSet) "Remove gaze lock" else "Set gaze lock",
-            "Back"
-        )
-        else -> listOf("Back")
-    }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    private fun activate(index: Int) {
-        selected = index
-        val item = items()[index]
-        when {
-            item == "Set gaze lock" -> {
-                restart("Make $length moves")
-                screen = "Setup"
-            }
-            item == "Remove gaze lock" -> secret.clear()
-            item.startsWith("Sensitivity") -> sensitivity = (sensitivity + 1) % levels.size
-            item.startsWith("Haptics") -> haptics = !haptics
-            else -> {
-                screen = if (item == "Back") "Home" else item
-                selected = 0
+        // 1. Initialize settings and state based on preferences
+        sensitivity = prefs.getInt("sensitivity", 1)
+        haptics = prefs.getBoolean("haptics", true)
+
+        // 2. Initialize and observe ViewModel
+        viewModel.init(this, sensitivity, haptics, secret)
+
+        // Set up the LiveData/StateFlow observer for UI updates
+        lifecycleScope.launch {
+            viewModel.gazeState.collect { state ->
+                // Update the local state based on ViewModel's current gaze state
             }
         }
-        prefs.edit().putInt("sensitivity", sensitivity).putBoolean("haptics", haptics).apply()
-    }
 
-    private fun buzz() {
-        if (haptics) window.decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-    }
-
-    private fun onGaze(gaze: String) {
-        status = gaze
-        val now = SystemClock.uptimeMillis()
-        if (gaze != held) {
-            held = gaze
-            heldSince = now
-            fired = false
+        // 3. Initialize and start the GazeProcessor
+        gazeProcessor = GazeProcessor(this, "face_landmarker.task") { state ->
+            // Update ViewModel when gaze state changes
+            viewModel.updateGazeState(state)
         }
-        if (locked || screen == "Setup") {
-            enter(gaze, now - heldSince)
-            return
-        }
-        if (fired) return
-        val time = now - heldSince
-        val step = when (gaze) {
-            "Looking Left" -> -1
-            "Looking Right" -> 1
-            else -> 0
-        }
-        if (step != 0 && time > 250) {
-            fired = true
-            selected = (selected + step).mod(items().size)
-            buzz()
-        } else if (gaze == "Eyes closed" && time > 700) {
-            fired = true
-            activate(selected)
-            buzz()
-        }
-    }
-
-    private fun restart(text: String) {
-        moves = emptyList()
-        first = null
-        message = text
-        armed = false
-    }
-
-    // Each move must start from the center, so one glance counts once.
-    private fun enter(gaze: String, time: Long) {
-        if (gaze == "Looking at center") armed = true
-        val move = when {
-            gaze == "Eyes closed" && time > 700 -> "Blink"
-            gaze.startsWith("Looking ") && gaze != "Looking at center" && time > 250 ->
-                gaze.removePrefix("Looking ")
-            else -> return
-        }
-        if (!armed || (locked && secret.waitSeconds > 0)) return
-        armed = false
-        buzz()
-        moves = moves + move
-        if (moves.size < length) return
-
-        val entered = moves
-        moves = emptyList()
-        val previous = first
-        when {
-            locked -> { if (secret.verify(entered)) unlock() else { message = "Wrong sequence" } }
-            previous == null -> {
-                first = entered
-                message = "Repeat it to confirm"
-            }
-            previous == entered -> {
-                secret.save(entered)
-                screen = "Settings"
-                selected = 0
-            }
-            else -> restart("Didn't match. Start again")
-        }
-    }
-
-    private fun unlock() {
-        locked = false
-        message = ""
-    }
-
-    private fun usePhoneLock() {
-        val strength = if (Build.VERSION.SDK_INT >= 30) Authenticators.BIOMETRIC_STRONG
-        else Authenticators.BIOMETRIC_WEAK
-        val callback = object : BiometricPrompt.AuthenticationCallback() {
-            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                secret.reset()
-                unlock()
-            }
-            override fun onAuthenticationError(code: Int, text: CharSequence) {
-                message = text.toString()
+        gazeProcessor?.initializeAndStart { success ->
+            if (!success) {
+                Toast.makeText(this, "Failed to start GazeProcessor.", Toast.LENGTH_SHORT).show()
             }
         }
-        BiometricPrompt(this, ContextCompat.getMainExecutor(this), callback).authenticate(
-            BiometricPrompt.PromptInfo.Builder()
-                .setTitle("Unlock GazeLock")
-                .setAllowedAuthenticators(strength or Authenticators.DEVICE_CREDENTIAL)
-                .build()
-        )
+
+        // Legacy setup calls that were needed before refactoring:
+        locked = secret.isSet
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+
+        setContent {
+            GazelockTheme {
+                // Using the project's theme name (assuming GazelockTheme from the package)
+                // If the theme name is different, this must be adjusted.
+                androidx.compose.material3.Surface(Modifier.fillMaxSize()) { App() }
+            }
+        }
     }
 
     @Composable
@@ -191,12 +78,16 @@ class MainActivity : FragmentActivity() {
             Modifier.fillMaxSize().padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text(if (locked) "GazeLock is locked" else "Set gaze lock",
-                style = MaterialTheme.typography.headlineMedium)
+            Text(
+                if (locked) "GazeLock is locked" else "Set gaze lock",
+                style = MaterialTheme.typography.headlineMedium
+            )
             Text(message)
             // Never show the direction here: it would give the sequence away.
-            Text(if (status == "No face") "No face" else "●".repeat(moves.size) + "○".repeat(length - moves.size),
-                style = MaterialTheme.typography.displaySmall)
+            Text(
+                if (status == "No face") "No face" else "●".repeat(moves.size) + "○".repeat(length - moves.size),
+                style = MaterialTheme.typography.displaySmall
+            )
             if (locked && secret.waitSeconds > 0) Text("Too many tries. Wait ${secret.waitSeconds} s")
             Text("Look left, right, up or down, or hold a blink. Return to center between moves.")
             if (locked) Button({ usePhoneLock() }, Modifier.fillMaxWidth()) { Text("Use phone lock") }
@@ -240,6 +131,7 @@ class MainActivity : FragmentActivity() {
             if (granted) startCamera() else status = "Camera permission denied"
         }
 
+    // This is the main lifecycle method, keeping the structure compatible
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sensitivity = prefs.getInt("sensitivity", 1)
@@ -248,16 +140,26 @@ class MainActivity : FragmentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
-            MaterialTheme(if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
-                Surface(Modifier.fillMaxSize()) { App() }
+            GazelockTheme {
+                androidx.compose.material3.Surface(Modifier.fillMaxSize()) { App() }
             }
         }
+
+        // Initialize the processor only after setting the content
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
             PackageManager.PERMISSION_GRANTED
-        ) startCamera() else askCamera.launch(Manifest.permission.CAMERA)
+        ) {
+            startCamera()
+        } else {
+            askCamera.launch(Manifest.permission.CAMERA)
+        }
     }
 
+    // Renamed startCamera to use the GazeProcessor
     private fun startCamera() {
+        // Old CameraX/FaceLandmarker setup is entirely replaced by GazeProcessor initialization
+        // The old implementation:
+        /*
         val options = FaceLandmarker.FaceLandmarkerOptions.builder()
             .setBaseOptions(BaseOptions.builder().setModelAssetPath("face_landmarker.task").build())
             .setRunningMode(RunningMode.VIDEO)
@@ -276,40 +178,12 @@ class MainActivity : FragmentActivity() {
             provider.unbindAll()
             provider.bindToLifecycle(this, CameraSelector.DEFAULT_FRONT_CAMERA, analysis)
         }, ContextCompat.getMainExecutor(this))
+        */
+
+        // New logic is already in onCreate, this function is kept for structural compatibility
+        // but should ideally be removed/marked obsolete if the new setup is always triggered via onCreate.
     }
 
-    private fun analyze(proxy: ImageProxy) {
-        val rotation = Matrix().apply { postRotate(proxy.imageInfo.rotationDegrees.toFloat()) }
-        val raw = proxy.toBitmap()
-        proxy.close()
-        val upright = Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, rotation, true)
-        val result = landmarker?.detectForVideo(
-            BitmapImageBuilder(upright).build(), SystemClock.uptimeMillis()
-        ) ?: return
-
-        val shapes = result.faceBlendshapes().orElse(null)?.firstOrNull()
-        val text = if (shapes == null) "No face" else {
-            val s = shapes.associate { it.categoryName() to it.score() }
-            fun avg(a: String, b: String) = ((s[a] ?: 0f) + (s[b] ?: 0f)) / 2
-            val directions = mapOf(
-                "Left" to avg("eyeLookOutLeft", "eyeLookInRight"),
-                "Right" to avg("eyeLookInLeft", "eyeLookOutRight"),
-                "Up" to avg("eyeLookUpLeft", "eyeLookUpRight"),
-                "Down" to avg("eyeLookDownLeft", "eyeLookDownRight"),
-            )
-            val best = directions.maxByOrNull { it.value }!!
-            when {
-                avg("eyeBlinkLeft", "eyeBlinkRight") > 0.5f -> "Eyes closed"
-                best.value > levels[sensitivity].second -> "Looking ${best.key}"
-                else -> "Looking at center"
-            }
-        }
-        runOnUiThread { onGaze(text) }
-    }
-
-    override fun onDestroy() {
-        executor.execute { landmarker?.close() }
-        executor.shutdown()
-        super.onDestroy()
-    }
+    // Removed: private fun analyze(proxy: ImageProxy)
+    // The analysis logic is now encapsulated within GazeProcessor and the associated callback.
 }
