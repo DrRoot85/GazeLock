@@ -9,7 +9,10 @@ import android.os.SystemClock
 import android.view.HapticFeedbackConstants
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
-import androidx.activity.ComponentActivity
+import android.os.Build
+import androidx.biometric.BiometricManager.Authenticators
+import androidx.biometric.BiometricPrompt
+import androidx.fragment.app.FragmentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -29,7 +32,14 @@ import com.google.mediapipe.tasks.vision.core.RunningMode
 import com.google.mediapipe.tasks.vision.facelandmarker.FaceLandmarker
 import java.util.concurrent.Executors
 
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
+    private val secret by lazy { GazeSecret(this) }
+    private var locked by mutableStateOf(false)
+    private var moves by mutableStateOf(listOf<String>())
+    private var first: List<String>? = null
+    private var message by mutableStateOf("")
+    private var armed = false
+    private val length = 6
     private var status by mutableStateOf("Starting…")
     private val executor = Executors.newSingleThreadExecutor()
     private var landmarker: FaceLandmarker? = null
@@ -51,6 +61,7 @@ class MainActivity : ComponentActivity() {
         "Settings" -> listOf(
             "Sensitivity: ${levels[sensitivity].first}",
             "Haptics: ${if (haptics) "On" else "Off"}",
+            if (secret.isSet) "Remove gaze lock" else "Set gaze lock",
             "Back"
         )
         else -> listOf("Back")
@@ -60,6 +71,11 @@ class MainActivity : ComponentActivity() {
         selected = index
         val item = items()[index]
         when {
+            item == "Set gaze lock" -> {
+                restart("Make $length moves")
+                screen = "Setup"
+            }
+            item == "Remove gaze lock" -> secret.clear()
             item.startsWith("Sensitivity") -> sensitivity = (sensitivity + 1) % levels.size
             item.startsWith("Haptics") -> haptics = !haptics
             else -> {
@@ -82,6 +98,10 @@ class MainActivity : ComponentActivity() {
             heldSince = now
             fired = false
         }
+        if (locked || screen == "Setup") {
+            enter(gaze, now - heldSince)
+            return
+        }
         if (fired) return
         val time = now - heldSince
         val step = when (gaze) {
@@ -100,8 +120,104 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun restart(text: String) {
+        moves = emptyList()
+        first = null
+        message = text
+        armed = false
+    }
+
+    // Each move must start from the center, so one glance counts once.
+    private fun enter(gaze: String, time: Long) {
+        if (gaze == "Looking at center") armed = true
+        val move = when {
+            gaze == "Eyes closed" && time > 700 -> "Blink"
+            gaze.startsWith("Looking ") && gaze != "Looking at center" && time > 250 ->
+                gaze.removePrefix("Looking ")
+            else -> return
+        }
+        if (!armed || (locked && secret.waitSeconds > 0)) return
+        armed = false
+        buzz()
+        moves = moves + move
+        if (moves.size < length) return
+
+        val entered = moves
+        moves = emptyList()
+        val previous = first
+        when {
+            locked -> { if (secret.verify(entered)) unlock() else { message = "Wrong sequence" } }
+            previous == null -> {
+                first = entered
+                message = "Repeat it to confirm"
+            }
+            previous == entered -> {
+                secret.save(entered)
+                screen = "Settings"
+                selected = 0
+            }
+            else -> restart("Didn't match. Start again")
+        }
+    }
+
+    private fun unlock() {
+        locked = false
+        message = ""
+    }
+
+    private fun usePhoneLock() {
+        val strength = if (Build.VERSION.SDK_INT >= 30) Authenticators.BIOMETRIC_STRONG
+        else Authenticators.BIOMETRIC_WEAK
+        val callback = object : BiometricPrompt.AuthenticationCallback() {
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                secret.reset()
+                unlock()
+            }
+            override fun onAuthenticationError(code: Int, text: CharSequence) {
+                message = text.toString()
+            }
+        }
+        BiometricPrompt(this, ContextCompat.getMainExecutor(this), callback).authenticate(
+            BiometricPrompt.PromptInfo.Builder()
+                .setTitle("Unlock GazeLock")
+                .setAllowedAuthenticators(strength or Authenticators.DEVICE_CREDENTIAL)
+                .build()
+        )
+    }
+
+    @Composable
+    private fun Entry() {
+        Column(
+            Modifier.fillMaxSize().padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            Text(if (locked) "GazeLock is locked" else "Set gaze lock",
+                style = MaterialTheme.typography.headlineMedium)
+            Text(message)
+            // Never show the direction here: it would give the sequence away.
+            Text(if (status == "No face") "No face" else "●".repeat(moves.size) + "○".repeat(length - moves.size),
+                style = MaterialTheme.typography.displaySmall)
+            if (locked && secret.waitSeconds > 0) Text("Too many tries. Wait ${secret.waitSeconds} s")
+            Text("Look left, right, up or down, or hold a blink. Return to center between moves.")
+            if (locked) Button({ usePhoneLock() }, Modifier.fillMaxWidth()) { Text("Use phone lock") }
+            else OutlinedButton({ screen = "Settings"; selected = 0 }, Modifier.fillMaxWidth()) { Text("Cancel") }
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (secret.isSet) {
+            restart("")
+            locked = true
+        }
+    }
+
     @Composable
     private fun App() {
+        if (locked || screen == "Setup") {
+            Entry()
+            return
+        }
         BackHandler(screen != "Home") { screen = "Home"; selected = 0 }
         Column(
             Modifier.fillMaxSize().padding(24.dp),
@@ -128,6 +244,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         sensitivity = prefs.getInt("sensitivity", 1)
         haptics = prefs.getBoolean("haptics", true)
+        locked = secret.isSet
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
             MaterialTheme(if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {

@@ -1,196 +1,194 @@
-# Contributing to Gazelock
+# Contributing to GazeLock
 
-Thank you for your interest in contributing to Gazelock! This document provides guidelines and processes for contributing to this open-source project.
+Welcome to GazeLock! Thank you for your interest in contributing to this open-source project. This document provides guidelines and information for contributors.
 
-## 🌟 Ways to Contribute
+## 🎯 Ways to Contribute
 
-### Bug Reports
+We welcome contributions in many forms:
 
-When filing a bug report, please include:
+- 🐛 **Bug Reports**: Report issues you encounter with the app
+- ✨ **Feature Requests**: Suggest new features or improvements
+- 📝 **Documentation**: Improve existing docs or add new ones
+- 🧪 **Tests**: Add or improve test coverage
+- 💬 **Community**: Help answer questions and provide feedback
+- 🎨 **UI/UX**: Improve the user interface and experience
+- 🔒 **Security**: Report security vulnerabilities
+- 🌍 **Localization**: Translate the app to new languages
+- 📦 **CI/CD**: Improve continuous integration and deployment
+
+## 📋 Before You Get Started
+
+### Code of Conduct
+
+Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md). We strive to maintain a welcoming and inclusive environment.
+
+### Issues
+
+Before creating a new issue, please check if there's already an open issue for it. If not, you can create one with:
+
+- **Bug Reports**: Include steps to reproduce, expected behavior, and actual behavior
+- **Feature Requests**: Provide a clear description of the feature and why it's needed
+- **Documentation Issues**: Link to the relevant documentation
+
+### Pull Requests
+
+Pull requests are how contributors submit code changes for review. Here's what to include:
 
 - A clear and descriptive title
-- Steps to reproduce the issue
-- Expected behavior vs actual behavior
-- Device information (model, Android version)
-- Screenshots or logs if applicable
+- A detailed description of the changes
+- Any related issues (use "Fixes #issue-number" to close issues automatically)
+- Screenshots or videos for UI changes
+- Test coverage for new features
 
-### Feature Requests
-
-We welcome feature suggestions! Please provide:
-
-- A clear description of the proposed feature
-- Use case or problem it solves
-- Any relevant examples or references
-- Potential implementation ideas (optional)
-
-### Code Contributions
-
-#### Before You Start
-
-1. Fork the repository
-2. Clone your fork:
-   ```bash
-   git clone https://github.com/yourusername/gazelock.git
-   cd gazelock
-   ```
-3. Create a branch for your changes:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-
-#### Development Guidelines
-
-- Follow existing code style and patterns
-- Write clear, descriptive commit messages
-- Test your changes thoroughly
-- Update documentation if needed
-
-#### Commit Message Convention
-
-Use the following format:
-
-```
-<type>(<scope>): <subject>
-
-<body>
-
-<footer>
-```
-
-Types:
-- `feat`: New feature
-- `fix`: Bug fix
-- `docs`: Documentation changes
-- `style`: Code style changes (formatting, etc.)
-- `refactor`: Code refactoring
-- `test`: Adding or updating tests
-- `chore`: Maintenance tasks
-
-Example:
-```
-feat(ui): add eye tracking calibration feature
-
-This feature allows users to calibrate their eye tracking system
-for better accuracy and responsiveness.
-
-Closes #123
-```
-
-## 📋 Pull Request Process
-
-1. **Create a Pull Request** from your feature branch
-2. **Fill out the PR template** with detailed information
-3. **Link to relevant issues** using keywords like `Closes #123`
-4. **Ensure all CI/CD checks pass**
-5. **Be ready to respond** to feedback and make requested changes
-
-### PR Checklist
-
-- [ ] Code follows project style guidelines
-- [ ] Self-tests included and passing
-- [ ] Documentation updated if needed
-- [ ] Changes are focused and minimal
-- [ ] No unnecessary code changes
-- [ ] Commit messages are clear and descriptive
-
-## 🧪 Testing
-
-### Running Tests
-
-```bash
-# Unit tests
-./gradlew test
-
-# Integration tests
-./gradlew connectedAndroidTest
-
-# Build without tests
-./gradlew assembleDebug
-```
-
-### Testing Guidelines
-
-- Write tests for all new features
-- Update existing tests when behavior changes
-- Aim for good coverage in critical paths
-- Include edge case testing
-
-## 📝 Code Style
-
-### Kotlin Style Guide
-
-- Follow [Kotlin style guide](https://kotlinlang.org/docs/coding-conventions.html)
-- Use meaningful variable and function names
-- Keep functions short and focused
-- Add comments for complex logic
-
-### Git Guidelines
-
-- Use descriptive branch names
-- Write clear commit messages
-- Rebase before creating PRs (if using interactive mode)
-- Don't force push to shared branches
-
-## 🏭 Build & Development
+## 🚀 Development Setup
 
 ### Prerequisites
 
 - Android Studio Hedgehog or later
 - JDK 17 or later
-- Android SDK with API 34
+- Android SDK with API level 34+
+- Git
 
-### Quick Start
+### Clone and Setup
 
 ```bash
-# Sync project
-./gradlew sync
+# Clone the repository
+git clone https://github.com/DrRoot85/GazeLock.git
+cd Gazelock
 
-# Build debug version
-./gradlew assembleDebug
-
-# Run tests
-./gradlew test
+# Open in Android Studio
+# Or use command line build
+./gradlew build
 ```
 
-## 🤝 Code Review
+## 🛠️ Development Workflow
 
-All PRs undergo code review by maintainers. During review, we'll:
+### Branching Strategy
 
-- Check code quality and style
-- Verify tests are adequate
-- Ensure documentation is complete
-- Assess impact on existing features
+We use a Git flow-inspired workflow:
 
-### What to Expect
+```
+main (production-ready)
+  └── develop (feature development)
+        └── feature/your-feature-name (your branch)
+```
 
-- Review time: 1-3 business days
-- Detailed feedback on changes
-- Suggestions for improvements
-- Clear indication of approval/rejection
+### Creating a Branch
 
-## 📚 Resources
+```bash
+# Create a new branch
+git checkout -b feature/your-feature-name
 
-- [Gazelock Issues](https://github.com/yourusername/gazelock/issues)
-- [Gazelock Wiki](https://github.com/yourusername/gazelock/wiki)
+# Make your changes
+git add .
+git commit -m "feat: add your feature description"
+```
+
+### Commit Messages
+
+Follow [Conventional Commits](https://www.conventionalcommits.org/) specification:
+
+- `feat:` New feature
+- `fix:` Bug fix
+- `docs:` Documentation changes
+- `style:` Code style changes (formatting)
+- `refactor:` Code refactoring
+- `test:` Adding or updating tests
+- `chore:` Maintenance tasks
+
+Example: `feat: add eye-tracking calibration feature`
+
+### Code Review
+
+All pull requests must pass:
+
+1. **CI/CD Checks**: All automated tests must pass
+2. **Code Quality**: ktlint and detekt checks must pass
+3. **Code Review**: At least one maintainer must approve
+4. **Tests**: New features must have tests
+5. **Documentation**: Update relevant documentation
+
+## 📝 Guidelines
+
+### Code Style
+
+- Follow [Kotlin coding conventions](https://kotlinlang.org/docs/coding-conventions.html)
+- Use meaningful variable and function names
+- Keep functions short and focused
+- Add comments for complex logic
+- Use overloads when appropriate
+- Follow existing code patterns in the project
+
+### Testing
+
+- Write unit tests for all new features
+- Aim for at least 70% test coverage
+- Include integration tests for critical paths
+- Document test expectations
+
+### Documentation
+
+- Update README.md for significant changes
+- Add Javadoc/comments for public APIs
+- Update CHANGELOG.md for releases
+- Maintain inline documentation
+
+### Privacy & Security
+
+- Respect user privacy in all features
+- Follow security best practices
+- Use encryption for sensitive data
+- Document any data collection
+
+## 🌐 Open Source Principles
+
+### Why Open Source?
+
+GazeLock is open-source to:
+
+- ✅ Enable community innovation
+- ✅ Build trust through transparency
+- ✅ Foster collaboration
+- ✅ Share knowledge and best practices
+- ✅ Allow independent verification
+
+### Our Values
+
+- **Openness**: Share code and ideas freely
+- **Collaboration**: Work together to improve the project
+- **Transparency**: Be clear about decisions and changes
+- **Inclusivity**: Welcome contributors from all backgrounds
+- **Quality**: Maintain high standards for code and documentation
+
+## 📦 Releasing
+
+Releases are managed by project maintainers:
+
+1. Create a new release branch
+2. Update CHANGELOG.md
+3. Update version numbers
+4. Commit changes
+5. Create GitHub release
+6. Publish to Google Play Console (for Android apps)
+
+## 🤝 Getting Help
+
+- **Discussions**: Use GitHub Discussions for general questions
+- **Issues**: Report bugs or request features
+- **Email**: contact@gazelock.app
+- **Office Hours**: Weekly community calls (TBD)
+
+## 🎓 Learning Resources
+
+- [Contributing to Open Source](https://opensource.guide/)
+- [Android Developers Documentation](https://developer.android.com/)
 - [Kotlin Documentation](https://kotlinlang.org/docs/home.html)
-- [Jetpack Compose Guide](https://developer.android.com/jetpack/compose)
-- [Google ML Kit Documentation](https://developers.google.com/ml-kit)
+- [Clean Architecture](https://martinfowler.com/articles/microservices-clean-architecture.html)
 
-## 🎯 First-Time Contribution
+## 💖 Thank You!
 
-Looking for your first contribution? Check out:
-
-- [Good First Issues](https://github.com/yourusername/gazelock/issues?q=label:%22good+first+issue%22)
-- [Help Wanted Issues](https://github.com/yourusername/gazelock/issues?q=label:%22help+wanted%22)
-
-## 📧 Contact
-
-Have questions? Reach out to:
-
-- Open a discussion on GitHub
-- Email: contributors@gazelock.app
-- Join our community chat
+We appreciate your contributions to GazeLock. Every contribution, no matter how small, makes a difference!
 
 ---
 
-Thank you for contributing to Gazelock! 🦊
+**Questions?** Reach out to us on [GitHub Discussions](https://github.com/DrRoot85/GazeLock/discussions) or email us at [support@gazelock.app](mailto:support@gazelock.app).

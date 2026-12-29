@@ -77,4 +77,61 @@
             endOffset="975"/>
     </incident>
 
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.fragment:fragment-ktx than 1.6.2 is available: 1.9.2">
+        <fix-replace
+            description="Change to 1.9.2"
+            family="Update versions"
+            oldString="1.6.2"
+            replacement="1.9.2"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="49"
+            column="21"
+            startOffset="1498"
+            endLine="49"
+            endColumn="57"
+            endOffset="1534"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.fragment:fragment-ktx than 1.6.2 is available: 1.9.2">
+        <fix-replace
+            description="Change to 1.9.2"
+            family="Update versions"
+            oldString="1.6.2"
+            replacement="1.9.2"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="54"
+            column="21"
+            startOffset="1632"
+            endLine="54"
+            endColumn="57"
+            endOffset="1668"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.fragment:fragment-ktx than 1.6.2 is available: 1.9.2">
+        <fix-replace
+            description="Change to 1.9.2"
+            family="Update versions"
+            oldString="1.6.2"
+            replacement="1.9.2"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="59"
+            column="21"
+            startOffset="1766"
+            endLine="59"
+            endColumn="57"
+            endOffset="1802"/>
+    </incident>
+
 </incidents>
