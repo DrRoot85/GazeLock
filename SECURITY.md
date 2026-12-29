@@ -6,8 +6,8 @@ Use this section to tell users about which versions of the project are currently
 
 | Version | Supported          |
 |---------| ------------------- |
-| 1.0.0   | ✅ Latest           |
-| < 1.0.0  | ❌ Deprecated       |
+| 1.1.x   | ✅ Latest           |
+| < 1.1    | ❌ Deprecated       |
 
 ## Reporting a Vulnerability
 
@@ -19,10 +19,6 @@ We take the security of GazeLock seriously. If you believe you've found a securi
    - Go to: https://github.com/DrRoot85/gazelock/security/advisories/new
    - Fill in the vulnerability details
    - Submit for review
-
-2. **Email Contact** (Alternative):
-   - Email: security@your-email.com
-   - Include: Description, steps to reproduce, impact analysis
 
 ### What to Include
 
@@ -43,11 +39,10 @@ We take the security of GazeLock seriously. If you believe you've found a securi
 
 GazeLock follows these security best practices:
 
-- **Local Processing**: All eye-tracking data processed on-device
-- **Encryption**: Eye-tracking data encrypted at rest
-- **Privacy Controls**: Granular permission controls for tracking
-- **No Cloud Storage**: Optional cloud sync, but not required
-- **Regular Updates**: Security patches released regularly
+- **Local Processing**: Camera frames are processed on-device and not saved
+- **Gaze Lock Storage**: Only a salted hash of the sequence, keyed by the Android Keystore
+- **Backups Disabled**: App data is excluded from Android backup
+- **Known Limits**: The sequence can be learned by watching, and changing the device clock can skip the retry delay
 
 ### Security Updates
 
@@ -55,4 +50,4 @@ Security updates are released as bug fixes. Check the [Releases](https://github.
 
 ---
 
-Last updated: December 2024
+Last updated: December 2026
