@@ -1,7 +1,0 @@
-/home/DrRoot/Projects/gazelock/app/src/main/java/com/gazelock/MainActivity.kt
-/home/DrRoot/Projects/gazelock/app/src/main/java/com/gazelock/services/EyeTrackingManager.kt
-/home/DrRoot/Projects/gazelock/app/src/main/java/com/gazelock/services/EyeTrackingService.kt
-/home/DrRoot/Projects/gazelock/app/src/main/java/com/gazelock/ui/theme/Type.kt
-/home/DrRoot/Projects/gazelock/app/src/main/java/com/gazelock/services/CalibrationService.kt
-/home/DrRoot/Projects/gazelock/app/src/main/java/com/gazelock/ui/theme/Color.kt
-/home/DrRoot/Projects/gazelock/app/src/main/java/com/gazelock/ui/theme/Theme.kt
