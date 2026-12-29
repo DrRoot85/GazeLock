@@ -30,3 +30,16 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.3.4")
     implementation("com.google.mediapipe:tasks-vision:0.10.14")
 }
+
+android {
+    val keystore = System.getenv("KEYSTORE_FILE")
+    if (keystore != null) {
+        val release = signingConfigs.create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "gazelock"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
+        }
+        buildTypes.getByName("release").signingConfig = release
+    }
+}
